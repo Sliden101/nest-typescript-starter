@@ -1,13 +1,14 @@
 {
   "name": "nest-typescript-starter",
   "private": true,
+  "type": "module",
   "version": "1.0.0",
   "description": "Nest TypeScript starter repository",
   "license": "MIT",
   "scripts": {
     "build": "nest build",
     "format": "prettier --write \"src/**/*.ts\" \"test/**/*.ts\"",
-    "start": "nest start",
+    "start": "nest build && bun dist/main.js",
     "start:dev": "nest start --watch",
     "start:debug": "nest start --debug --watch",
     "start:prod": "node dist/main",
@@ -23,9 +24,13 @@
     "node": ">=20.0.0"
   },
   "dependencies": {
+    "@fastify/cors": "^11.2.0",
     "@nestjs/common": "^11.0.17",
     "@nestjs/core": "^11.0.1",
     "@nestjs/platform-express": "^11.1.11",
+    "@nestjs/platform-fastify": "^11.0.0",
+    "@thallesp/nestjs-better-auth": "^2.6.0",
+    "fastify": "^5.0.0",
     "reflect-metadata": "^0.2.2",
     "rxjs": "^7.8.1"
   },
